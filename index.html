@@ -3,613 +3,682 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CradleCup — Feed, Pump & Milk Stash Tracker (ukzz.in/cradlecup)</title>
-  <meta name="description" content="Offline-first baby feeding, pumping, and 4°C/0°C milk stash tracker with animated bottle gauges and JSON/PDF backups." />
-  <meta property="og:title" content="CradleCup — Feed, Pump & Milk Stash Tracker (ukzz.in/cradlecup)" />
-  <meta property="og:description" content="Offline-first baby feeding, pumping, and 4°C/0°C milk stash tracker with animated bottle gauges and JSON/PDF backups." />
-  <meta property="og:url" content="https://ukzz.in/cradlecup/" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>CradleCup — Gentle Baby Feeding, Pumping & Milk Stash Tracker</title>
+  <meta name="description" content="Bright, gentle, 100% offline baby feeding, pumping, and Fresh / 4°C Fridge / 0°C Freezer milk stash tracker for Android." />
   <link rel="canonical" href="https://ukzz.in/cradlecup/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
-    :root {
-      --bg: #f4f9f9;
-      --mesh-teal: rgba(20, 184, 166, 0.16);
-      --mesh-purple: rgba(139, 92, 246, 0.14);
-      --mesh-cyan: rgba(6, 182, 212, 0.14);
-      --surface: rgba(255, 255, 255, 0.84);
-      --surface-solid: #ffffff;
-      --surface-card: #f8fafc;
-      --text: #071318;
-      --muted: #4b616b;
-      --border: rgba(13, 148, 136, 0.14);
-      --border-strong: rgba(13, 148, 136, 0.28);
-      --teal: #0d9488;
-      --teal-bright: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.12);
-      --purple: #7c3aed;
-      --purple-bright: #8b5cf6;
-      --purple-soft: rgba(139, 92, 246, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(245, 158, 11, 0.12);
-      --cyan: #0891b2;
-      --cyan-soft: rgba(6, 182, 212, 0.12);
-      --ice: #0284c7;
-      --ice-soft: rgba(56, 189, 248, 0.14);
-      --warn-bg: rgba(245, 158, 11, 0.10);
-      --warn-border: rgba(245, 158, 11, 0.35);
-      --warn-text: #92400e;
-      --shadow: 0 22px 44px -14px rgba(13, 148, 136, 0.10), 0 0 1px 1px rgba(15, 23, 42, 0.04);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #000000;
-        --mesh-teal: rgba(20, 184, 166, 0.16);
-        --mesh-purple: rgba(139, 92, 246, 0.16);
-        --mesh-cyan: rgba(56, 189, 248, 0.12);
-        --surface: rgba(14, 16, 21, 0.86);
-        --surface-solid: #0b0d12;
-        --surface-card: #11141c;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --border: #1f242d;
-        --border-strong: #2d3544;
-        --teal: #2dd4bf;
-        --teal-bright: #14b8a6;
-        --teal-soft: rgba(20, 184, 166, 0.14);
-        --purple: #a78bfa;
-        --purple-bright: #8b5cf6;
-        --purple-soft: rgba(139, 92, 246, 0.15);
-        --amber: #fbbf24;
-        --amber-soft: rgba(245, 158, 11, 0.14);
-        --cyan: #22d3ee;
-        --cyan-soft: rgba(6, 182, 212, 0.15);
-        --ice: #7dd3fc;
-        --ice-soft: rgba(56, 189, 248, 0.16);
-        --warn-bg: rgba(245, 158, 11, 0.09);
-        --warn-border: rgba(251, 191, 36, 0.28);
-        --warn-text: #fde68a;
-        --shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 6%, var(--mesh-teal) 0%, transparent 42%),
-        radial-gradient(circle at 88% 10%, var(--mesh-purple) 0%, transparent 44%),
-        radial-gradient(circle at 50% 85%, var(--mesh-cyan) 0%, transparent 48%);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.65;
-      padding: 18px 16px 64px;
-      -webkit-font-smoothing: antialiased;
-    }
-    .container { max-width: 1020px; margin: 0 auto; }
+:root {
+  --bg-cream: #FFFDF9;
+  --bg-sky: #F0F9FF;
+  --bg-mint: #F0FDF9;
+  --bg-lavender: #F5F3FF;
+  --bg-peach: #FFF7ED;
+  --card-white: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-soft: #E2E8F0;
+  --teal: #14B8A6;
+  --teal-dark: #0F766E;
+  --teal-soft: #CCFBF1;
+  --purple: #8B5CF6;
+  --purple-dark: #6D28D9;
+  --purple-soft: #EDE9FE;
+  --amber: #F59E0B;
+  --amber-dark: #B45309;
+  --amber-soft: #FEF3C7;
+  --sky: #0EA5E9;
+  --sky-soft: #E0F2FE;
+  --pink: #EC4899;
+  --pink-soft: #FCE7F3;
+  --shadow-soft: 0 14px 35px -10px rgba(30, 41, 59, 0.08);
+  --shadow-hover: 0 22px 45px -12px rgba(20, 184, 166, 0.16);
+}
 
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 14px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 12px 18px;
-      margin-bottom: 26px;
-      box-shadow: var(--shadow);
-    }
-    .brand-left { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-drop {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #14b8a6 0%, #8b5cf6 100%);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.30);
-    }
-    .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .nav-pills a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 12px;
-      transition: all 0.2s ease;
-    }
-    .nav-pills a:hover { color: var(--text); background: rgba(125, 145, 160, 0.12); }
-    .nav-pills a.active {
-      color: var(--text);
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-    }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Hero Split Layout */
-    .hero-split {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-      background: var(--surface);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 36px 32px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-    @media (max-width: 840px) {
-      .hero-split { grid-template-columns: 1fr; padding: 28px 22px; }
-    }
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--teal);
-      background: var(--teal-soft);
-      border: 1px solid rgba(20, 184, 166, 0.28);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .pill-tag.purple { color: var(--purple); background: var(--purple-soft); border-color: rgba(139, 92, 246, 0.28); }
-    .pill-tag.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.28); }
-    .pill-tag.cyan { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(6, 182, 212, 0.28); }
-    .pill-tag.ice { color: var(--ice); background: var(--ice-soft); border-color: rgba(56, 189, 248, 0.30); }
-    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nunito", Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFDF9 28%, #FFF7ED 68%, #F5F3FF 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
 
-    h1 {
-      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-    .hero-sub { color: var(--muted); font-size: 1.02rem; margin-bottom: 22px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Soft floating baby clouds & pastel bubbles background */
+.nursery-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(45px);
+  opacity: 0.55;
+}
+.b1 { width: 340px; height: 340px; background: #BAE6FD; top: -80px; left: -60px; }
+.b2 { width: 300px; height: 300px; background: #FDE68A; top: 18%; right: -70px; }
+.b3 { width: 320px; height: 320px; background: #DDD6FE; bottom: 12%; left: -80px; }
+.b4 { width: 280px; height: 280px; background: #99F6E4; bottom: -60px; right: 5%; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 650;
-      font-size: 0.92rem;
-      padding: 11px 20px;
-      border-radius: 14px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-teal {
-      background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 24px -6px rgba(20, 184, 166, 0.35);
-    }
-    .btn-ghost {
-      background: var(--surface-solid);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-    }
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
-    /* Live Interactive Bottle Preview Card inside Hero */
-    .phone-preview {
-      background: #07080c;
-      border: 1px solid #222733;
-      border-radius: 26px;
-      padding: 18px;
-      color: #f8fafc;
-      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
-    }
-    .preview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: #94a3b8;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #1a1e28;
-    }
-    .status-chip {
-      background: #11151e;
-      border: 1px solid #232938;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .bottle-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .mini-hero-card {
-      background: #0d1017;
-      border: 1px solid #1e2330;
-      border-radius: 18px;
-      padding: 14px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .mini-stats strong { display: block; font-size: 1.15rem; color: #ffffff; line-height: 1.2; }
-    .mini-stats span { display: block; font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
-    .timeline-mini {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .tl-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #0d1017;
-      border: 1px solid #1e2330;
-      border-radius: 13px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
-    }
-    .tl-left { display: flex; align-items: center; gap: 9px; }
-    .tl-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
+/* Frosted Pastel Header */
+header {
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+  margin: 14px auto 0;
+  max-width: 1120px;
+  padding: 0 20px;
+}
+.nav-pill {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.09);
+  border-radius: 999px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #14B8A6 0%, #38BDF8 55%, #A78BFA 100%);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 14px rgba(20, 184, 166, 0.28);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
 
-    /* Animated Wave Keyframes */
-    @keyframes waveShift {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-40px); }
-    }
-    .wave-anim {
-      animation: waveShift 2.6s linear infinite;
-    }
+/* Hero Section */
+.hero {
+  padding: 54px 0 36px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 34px; }
+  .hero-actions, .hero-badges { justify-content: center; }
+}
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 2px solid #BAE6FD;
+  color: #0369A1;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.1);
+  margin-bottom: 18px;
+}
+h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+  margin-bottom: 16px;
+}
+h1 span.highlight {
+  background: linear-gradient(120deg, #0D9488 0%, #0284C7 50%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: 1.08rem;
+  color: #475569;
+  margin-bottom: 26px;
+  max-width: 560px;
+}
+@media (max-width: 880px) { .hero-sub { margin-left: auto; margin-right: auto; } }
 
-    /* Bento Grid */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .bento-card {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .bento-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-    .span-12 { grid-column: span 12; }
-    .span-6 { grid-column: span 6; }
-    .span-4 { grid-column: span 4; }
-    @media (max-width: 768px) { .span-6, .span-4 { grid-column: span 12; } }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #14B8A6 0%, #0EA5E9 100%);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 14px 24px;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(20, 184, 166, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(20, 184, 166, 0.36);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  color: #334155;
+  border: 2px solid #E2E8F0;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 13px 22px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  border-color: #A78BFA;
+  background: #F5F3FF;
+  color: #5B21B6;
+}
 
-    .icon-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-      font-size: 1.35rem;
-    }
-    .ic-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(20, 184, 166, 0.28); }
-    .ic-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(139, 92, 246, 0.28); }
-    .ic-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.28); }
-    .ic-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.28); }
-    .ic-ice { background: var(--ice-soft); color: var(--ice); border: 1px solid rgba(56, 189, 248, 0.30); }
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mini-pill {
+  background: rgba(255,255,255,0.85);
+  border: 1.5px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
 
-    .bento-card h2 { font-size: 1.22rem; font-weight: 750; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--text); }
-    .bento-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 14px; }
-    .bento-card p:last-child { margin-bottom: 0; }
+/* Cute Nursery Bottle Showcase Card */
+.showcase-card {
+  background: #FFFFFF;
+  border: 3px solid #E0F2FE;
+  border-radius: 34px;
+  padding: 26px;
+  box-shadow: 0 24px 50px -15px rgba(14, 165, 233, 0.18);
+  position: relative;
+}
+.showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.showcase-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #0F172A;
+}
+.cloud-chip {
+  background: #FEF3C7;
+  color: #B45309;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.bottles-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.bottle-box {
+  border-radius: 24px;
+  padding: 14px 10px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+.bottle-box.fresh { background: #FFFBEB; border-color: #FDE68A; }
+.bottle-box.fridge { background: #ECFEFF; border-color: #A5F3FC; }
+.bottle-box.freezer { background: #EFF6FF; border-color: #BFDBFE; }
 
-    /* Shorthand Demo Box */
-    .code-demo {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .code-demo span.cm { color: var(--teal); font-weight: 600; }
-    .code-demo span.pm { color: var(--purple); font-weight: 600; }
-    .code-demo span.fm { color: var(--amber); font-weight: 600; }
+.bottle-svg {
+  width: 56px;
+  height: 78px;
+  margin: 0 auto 6px;
+  display: block;
+}
+@keyframes waveFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+.anim-bob { animation: waveFloat 3s ease-in-out infinite; }
+.anim-bob-delay { animation: waveFloat 3.4s ease-in-out 0.6s infinite; }
 
-    /* Doc / Legal Cards */
-    .doc-card {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 28px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .doc-card h2 { font-size: 1.15rem; font-weight: 750; margin-bottom: 10px; color: var(--text); }
-    .doc-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
-    .doc-card p:last-child { margin-bottom: 0; }
-    .doc-card ul { padding-left: 20px; color: var(--muted); margin-bottom: 10px; }
-    .doc-card li { margin-bottom: 7px; font-size: 0.95rem; }
-    strong { color: var(--text); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: rgba(125, 145, 160, 0.14); padding: 2px 7px; border-radius: 6px; color: var(--text); }
+.b-label { font-size: 0.76rem; font-weight: 800; color: #475569; }
+.b-val { font-size: 0.98rem; font-weight: 900; color: #0F172A; }
 
-    /* FAQ */
-    details.faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
-    details.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
-    details.faq-item summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--text); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--teal); font-weight: 700; }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin-top: 10px; font-size: 0.94rem; color: var(--muted); }
+.shorthand-demo {
+  background: #F8FAFC;
+  border: 2px dashed #CBD5E1;
+  border-radius: 18px;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  color: #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.shorthand-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #CCFBF1;
+  color: #0F766E;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+}
 
-    /* Copy Row */
-    .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 13px; padding: 10px 14px; margin-bottom: 10px; }
-    .copy-row span.url-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83rem; color: var(--text); word-break: break-all; }
-    .copy-btn { cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 8px; white-space: nowrap; transition: all 0.15s ease; }
-    .copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+/* Section Headings */
+.section {
+  padding: 42px 0;
+}
+.section-head {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 32px;
+}
+.section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.section-head p {
+  color: #64748B;
+  font-size: 1rem;
+}
 
-    .notice { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); border-radius: 18px; padding: 18px 22px; margin-bottom: 18px; font-size: 0.94rem; }
-    .notice strong { color: inherit; }
+/* Pastel Feature Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.bento-card {
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 26px;
+  border: 2.5px solid #F1F5F9;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.bento-card.mint { border-color: #CCFBF1; background: linear-gradient(180deg, #FFFFFF 65%, #F0FDFA 100%); }
+.bento-card.lavender { border-color: #EDE9FE; background: linear-gradient(180deg, #FFFFFF 65%, #F5F3FF 100%); }
+.bento-card.amber { border-color: #FEF3C7; background: linear-gradient(180deg, #FFFFFF 65%, #FFFBEB 100%); }
+.bento-card.sky { border-color: #E0F2FE; background: linear-gradient(180deg, #FFFFFF 65%, #F0F9FF 100%); }
+.bento-card.pink { border-color: #FCE7F3; background: linear-gradient(180deg, #FFFFFF 65%, #FDF2F8 100%); }
 
-    footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
-    footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
+.icon-bubble {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  margin-bottom: 16px;
+}
+.ib-mint { background: #CCFBF1; }
+.ib-lavender { background: #EDE9FE; }
+.ib-amber { background: #FEF3C7; }
+.ib-sky { background: #E0F2FE; }
+.ib-pink { background: #FCE7F3; }
+
+.bento-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #0F172A;
+}
+.bento-card p {
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+details.faq-item {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 22px;
+  padding: 18px 22px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+details.faq-item[open] {
+  border-color: #5EEAD4;
+  background: #F0FDFA;
+}
+summary {
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: #0F172A;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: #0D9488;
+  font-weight: 900;
+}
+details[open] summary::after { content: "−"; }
+details p {
+  margin-top: 10px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* Policy Document Container */
+.doc-card {
+  background: #FFFFFF;
+  border: 2.5px solid #E0F2FE;
+  border-radius: 30px;
+  padding: 36px;
+  margin: 34px auto;
+  max-width: 860px;
+  box-shadow: var(--shadow-soft);
+}
+.doc-card h1 { font-size: 2rem; margin-bottom: 8px; }
+.doc-meta {
+  display: inline-block;
+  background: #CCFBF1;
+  color: #0F766E;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+.doc-card h2 {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 24px 0 8px;
+}
+.doc-card p, .doc-card li {
+  color: #475569;
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+}
+.doc-card ul { padding-left: 22px; }
+
+.notice-box {
+  background: #FFFBEB;
+  border: 2px solid #FDE68A;
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin: 18px 0;
+  color: #92400E;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  margin-top: 48px;
+  padding: 34px 20px 44px;
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 2px solid #E0F2FE;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.footer-links a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.footer-links a:hover { color: #0D9488; }
+.footer-copy {
+  color: #64748B;
+  font-size: 0.86rem;
+}
 </style>
 </head>
 <body>
-  <div class="container">
-    <nav class="navbar">
-      <div class="brand-left">
-        <a class="brand-logo" href="index.html">
-          <span class="brand-drop">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="rgba(255,255,255,0.25)"/>
-            </svg>
-          </span>
-          <span>Cradle<span style="color:var(--teal);">Cup</span></span>
-        </a>
-      </div>
-      <div class="nav-pills">
-        <a href="https://ukzz.in/" class="">← Ukzz Hub</a>
+  <div class="nursery-bg" aria-hidden="true">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+  </div>
+
+  <header>
+    <nav class="nav-pill">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">🍼</span>
+        <span>CradleCup</span>
+      </a>
+      <div class="nav-links">
         <a href="index.html" class="active">Overview</a>
-        <a href="privacy.html" class="">Privacy Policy</a>
-        <a href="terms.html" class="">Terms</a>
-        <a href="delete-data.html" class="">Data Deletion</a>
-        <a href="mailto:ukzz4u@gmail.com?subject=CradleCup%20Support" class="">Support</a>
+<a href="privacy.html" class="">Privacy Policy</a>
+<a href="terms.html" class="">Terms</a>
+<a href="delete-data.html" class="">Data Control</a>
+        <a href="https://ukzz.in/">Ukzz Home ↗</a>
       </div>
     </nav>
+  </header>
+
+  <main class="container">
     
-    <section class="hero-split">
-      <div>
-        <div class="pill-tag"><span class="pill-dot"></span> Android App &bull; com.ukzz.cradlecup</div>
-        <h1>Track every feed, pump &amp; milk stash with effortless clarity.</h1>
-        <p class="hero-sub">Built with Material 3 Expressive UI and True Black OLED night mode. Monitor daily goals with live animated bottle gauges, manage 4°C fridge &amp; 0°C freezer FIFO bags, and paste WhatsApp logs in seconds.</p>
-        <div class="hero-actions">
-          <a class="btn btn-teal" href="https://play.google.com/store/apps/details?id=com.ukzz.cradlecup">Get it on Google Play &rarr;</a>
-          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
-        </div>
-      </div>
-
-      <div class="phone-preview" aria-label="CradleCup Live UI Preview">
-        <div class="preview-header">
-          <span class="status-chip">💧 Feed: 1h 40m ago</span>
-          <span class="status-chip">🟣 Pump: 2h 15m ago</span>
-        </div>
-        <div class="bottle-pair">
-          <div class="mini-hero-card">
-            <svg width="46" height="66" viewBox="0 0 64 92">
-              <defs>
-                <clipPath id="tealBottleClip">
-                  <rect x="13" y="30" width="38" height="56" rx="11"/>
-                </clipPath>
-              </defs>
-              <path d="M27 8 C27 4 37 4 37 8 L39 18 L25 18 Z" fill="#334155" stroke="#14b8a6" stroke-width="1.6"/>
-              <rect x="20" y="18" width="24" height="8" rx="3" fill="#0f766e" stroke="#14b8a6" stroke-width="1.5"/>
-              <rect x="13" y="28" width="38" height="58" rx="12" fill="#091918" stroke="#14b8a6" stroke-width="2"/>
-              <g clip-path="url(#tealBottleClip)">
-                <path class="wave-anim" d="M0 36 Q10 32 20 36 T40 36 T60 36 T80 36 T100 36 L100 90 L0 90 Z" fill="#14b8a6"/>
-              </g>
-              <line x1="16" y1="42" x2="21" y2="42" stroke="#ccfbf1" stroke-width="1.2" opacity="0.6"/>
-              <line x1="16" y1="54" x2="23" y2="54" stroke="#ccfbf1" stroke-width="1.2" opacity="0.6"/>
-              <line x1="16" y1="66" x2="21" y2="66" stroke="#ccfbf1" stroke-width="1.2" opacity="0.6"/>
-              <text x="32" y="62" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">93%</text>
-            </svg>
-            <div class="mini-stats">
-              <span style="color:#2dd4bf;font-weight:700;">Retained Fed</span>
-              <strong>700 ml</strong>
-              <span>Goal 750 ml</span>
-            </div>
-          </div>
-
-          <div class="mini-hero-card">
-            <svg width="46" height="66" viewBox="0 0 64 92">
-              <defs>
-                <clipPath id="purpleBottleClip">
-                  <rect x="13" y="30" width="38" height="56" rx="11"/>
-                </clipPath>
-              </defs>
-              <path d="M27 8 C27 4 37 4 37 8 L39 18 L25 18 Z" fill="#334155" stroke="#8b5cf6" stroke-width="1.6"/>
-              <rect x="20" y="18" width="24" height="8" rx="3" fill="#5b21b6" stroke="#8b5cf6" stroke-width="1.5"/>
-              <rect x="13" y="28" width="38" height="58" rx="12" fill="#130d24" stroke="#8b5cf6" stroke-width="2"/>
-              <g clip-path="url(#purpleBottleClip)">
-                <path class="wave-anim" d="M0 42 Q10 38 20 42 T40 42 T60 42 T80 42 T100 42 L100 90 L0 90 Z" fill="#8b5cf6"/>
-              </g>
-              <line x1="16" y1="42" x2="21" y2="42" stroke="#ede9fe" stroke-width="1.2" opacity="0.6"/>
-              <line x1="16" y1="54" x2="23" y2="54" stroke="#ede9fe" stroke-width="1.2" opacity="0.6"/>
-              <line x1="16" y1="66" x2="21" y2="66" stroke="#ede9fe" stroke-width="1.2" opacity="0.6"/>
-              <text x="32" y="64" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">84%</text>
-            </svg>
-            <div class="mini-stats">
-              <span style="color:#a78bfa;font-weight:700;">Total Pumped</span>
-              <strong>675 ml</strong>
-              <span>7 pumps &bull; Avg 96 ml</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-mini">
-          <div class="tl-item">
-            <div class="tl-left">
-              <span style="font-size:1.1rem;">💧</span>
-              <div><strong style="color:#fff;">9:15 PM</strong> <span class="tl-badge" style="background:rgba(20,184,166,0.18);color:#2dd4bf;">Breast Milk</span></div>
-            </div>
-            <strong style="color:#2dd4bf;">110 ml</strong>
-          </div>
-          <div class="tl-item">
-            <div class="tl-left">
-              <span style="font-size:1.1rem;">🟣</span>
-              <div><strong style="color:#fff;">7:40 PM</strong> <span class="tl-badge" style="background:rgba(139,92,246,0.18);color:#a78bfa;">Pump &bull; 16m</span></div>
-            </div>
-            <strong style="color:#a78bfa;">120 ml</strong>
-          </div>
-          <div class="tl-item">
-            <div class="tl-left">
-              <span style="font-size:1.1rem;">🍼</span>
-              <div><strong style="color:#fff;">5:30 PM</strong> <span class="tl-badge" style="background:rgba(245,158,11,0.18);color:#fbbf24;">Formula</span></div>
-            </div>
-            <strong style="color:#fbbf24;">60 ml</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="bento-grid">
-      <div class="bento-card span-6">
-        <div>
-          <div class="pill-tag cyan"><span class="pill-dot"></span> 4°C Chilled Mist</div>
-          <div class="icon-circle ic-cyan">❄️</div>
-          <h2>Fridge Stored Milk (4°C)</h2>
-          <p>Monitor unbagged fridge milk and chilled storage bottles with a 4-day freshness timer, cool condensation visuals, and one-tap move-to-freezer support.</p>
-        </div>
-      </div>
-
-      <div class="bento-card span-6">
-        <div>
-          <div class="pill-tag ice"><span class="pill-dot"></span> 0°C Ice-Crystal FIFO</div>
-          <div class="icon-circle ic-ice">🧊</div>
-          <h2>Freezer Stash Inventory (0°C)</h2>
-          <p>Automatically calculates your daily milk surplus, sorts frozen bags oldest-first (FIFO) with 6-month countdowns, and lets you thaw &amp; log a feed in a single tap.</p>
-        </div>
-      </div>
-
-      <div class="bento-card span-6">
-        <div>
-          <div class="pill-tag amber"><span class="pill-dot"></span> Multi-Line Shorthand</div>
-          <div class="icon-circle ic-amber">⚡</div>
-          <h2>Smart WhatsApp Shorthand Paste</h2>
-          <p>Paste a single note or an entire day's WhatsApp feeding log at once—CradleCup parses feeds, formula, pump minutes, extra splits, and spit-up exclusions automatically.</p>
-        </div>
-        <div class="code-demo">
-          <span class="cm">2:55 AM = 80ml</span> &rarr; Breast Milk Feed<br/>
-          <span class="pm">6:21 AM (16) = P 110+30(f)</span> &rarr; Pump + Extra<br/>
-          <span class="fm">9:00 PM = 60ml Formula</span> &rarr; Formula Feed
-        </div>
-      </div>
-
-      <div class="bento-card span-6">
-        <div>
-          <div class="pill-tag purple"><span class="pill-dot"></span> Analytics &amp; Reports</div>
-          <div class="icon-circle ic-purple">📊</div>
-          <h2>Separate Feed &amp; Pump Charts + Exports</h2>
-          <p>View dedicated daily bar charts for Feed Intake (ml/day) and Pump Output (ml/day), generate formatted PDF pediatrician reports, or share JSON backups straight to WhatsApp.</p>
-        </div>
-      </div>
+<section class="hero">
+  <div>
+    <div class="pill-tag">🍼 Gentle, Bright &amp; 100% Offline Baby Tracker</div>
+    <h1>Every drop, feed &amp; cuddle — <span class="highlight">tracked with care.</span></h1>
+    <p class="hero-sub">
+      Designed for busy parents, <strong>CradleCup</strong> tracks breast milk feeds, formula, pumping sessions, and your <strong>Fresh (4h)</strong>, <strong>Fridge (4°C)</strong>, and <strong>Freezer (0°C)</strong> milk stash—all stored privately on your phone with zero ads or cloud accounts.
+    </p>
+    <div class="hero-actions">
+      <a href="https://play.google.com/store/apps/details?id=com.ukzz.cradlecup" class="btn-primary">▶ Get CradleCup on Google Play</a>
+      <a href="privacy.html" class="btn-secondary">🔒 Privacy Policy</a>
     </div>
-
-    <div class="doc-card">
-      <h2>❓ Frequently Asked Questions</h2>
-      <details class="faq-item">
-        <summary>Does CradleCup require an internet connection or cloud account?</summary>
-        <p>No. CradleCup works 100% offline. Every feed, pump session, and stash bag is saved privately in a local Room database on your Android phone.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How do I back up or transfer my history to another phone?</summary>
-        <p>Open <strong>Settings &rarr; Backup &amp; Restore</strong> inside CradleCup and tap <strong>Share Backup to WhatsApp</strong> or <strong>Export JSON</strong>. On your new phone, tap <strong>Import JSON Backup</strong> to restore all entries.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How does CradleCup handle spit-up / vomit or Vitamin D?</summary>
-        <p>You can flag any feeding entry with <strong>Vomit (exclude from retained total)</strong> so your net intake stays accurate while keeping gross offered records visible, and toggle <strong>Vitamin D</strong> badges on daily feeds.</p>
-      </details>
+    <div class="hero-badges">
+      <span class="mini-pill">✨ Animated Milk Bottles</span>
+      <span class="mini-pill">🌡️ 4°C Fridge &amp; 0°C Freezer</span>
+      <span class="mini-pill">💬 WhatsApp Shorthand Paste</span>
+      <span class="mini-pill">🌙 Night OLED Mode</span>
     </div>
-
-    <div class="doc-card">
-      <h2>📄 Official Google Play Store Policy Links</h2>
-      <p>Copy these verified HTTPS links for your Google Play Console listing and in-app Menu:</p>
-      <div class="copy-row">
-        <span class="url-text">https://ukzz.in/cradlecup/privacy.html</span>
-        <button class="copy-btn" onclick="copyUrl(this, 'https://ukzz.in/cradlecup/privacy.html')">Copy</button>
-      </div>
-      <div class="copy-row">
-        <span class="url-text">https://ukzz.in/cradlecup/terms.html</span>
-        <button class="copy-btn" onclick="copyUrl(this, 'https://ukzz.in/cradlecup/terms.html')">Copy</button>
-      </div>
-      <div class="copy-row">
-        <span class="url-text">https://ukzz.in/cradlecup/delete-data.html</span>
-        <button class="copy-btn" onclick="copyUrl(this, 'https://ukzz.in/cradlecup/delete-data.html')">Copy</button>
-      </div>
-    </div>
-
-    <footer>
-      <p><strong>CradleCup</strong> (<code>com.ukzz.cradlecup</code>) &bull; Built by <a href="https://ukzz.in/">Ukzz</a> &bull; Support: <a href="mailto:ukzz4u@gmail.com">ukzz4u@gmail.com</a></p>
-      <p style="margin-top:8px;"><a href="https://ukzz.in/">Ukzz Home</a> &bull; <a href="index.html">CradleCup Overview</a> &bull; <a href="privacy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms of Service</a> &bull; <a href="delete-data.html">Data Deletion</a></p>
-    </footer>
   </div>
-  
-  <script>
-    function copyUrl(btn, text) {
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.style.borderColor = '#14b8a6';
-        btn.style.color = '#14b8a6';
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.style.borderColor = '';
-          btn.style.color = '';
-        }, 1600);
-      });
-    }
-  </script>
 
+  <div class="showcase-card">
+    <div class="showcase-header">
+      <span class="showcase-title">🍼 Live Milk Stash &amp; Bottles</span>
+      <span class="cloud-chip">100% On-Device</span>
+    </div>
+    <div class="bottles-row">
+      <div class="bottle-box fresh">
+        <svg class="bottle-svg anim-bob" viewBox="0 0 64 88" fill="none">
+          <path d="M27 8C27 4 37 4 37 8L39 18H25L27 8Z" fill="#FBBF24"/>
+          <rect x="20" y="18" width="24" height="7" rx="3.5" fill="#F59E0B"/>
+          <rect x="16" y="25" width="32" height="55" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+          <path d="M18 46Q26 42 32 46T46 46V68A10 10 0 0 1 36 78H28A10 10 0 0 1 18 68Z" fill="#FBBF24"/>
+          <text x="32" y="64" text-anchor="middle" fill="#78350F" font-size="11" font-weight="900">4h</text>
+        </svg>
+        <div class="b-label">Fresh Warm</div>
+        <div class="b-val">180 ml</div>
+      </div>
+
+      <div class="bottle-box fridge">
+        <svg class="bottle-svg anim-bob-delay" viewBox="0 0 64 88" fill="none">
+          <path d="M27 8C27 4 37 4 37 8L39 18H25L27 8Z" fill="#38BDF8"/>
+          <rect x="20" y="18" width="24" height="7" rx="3.5" fill="#0284C7"/>
+          <rect x="16" y="25" width="32" height="55" rx="12" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5"/>
+          <path d="M18 42Q26 38 32 42T46 42V68A10 10 0 0 1 36 78H28A10 10 0 0 1 18 68Z" fill="#38BDF8"/>
+          <text x="32" y="64" text-anchor="middle" fill="#0C4A6E" font-size="11" font-weight="900">4°C</text>
+        </svg>
+        <div class="b-label">Fridge Mist</div>
+        <div class="b-val">480 ml</div>
+      </div>
+
+      <div class="bottle-box freezer">
+        <svg class="bottle-svg anim-bob" viewBox="0 0 64 88" fill="none">
+          <path d="M27 8C27 4 37 4 37 8L39 18H25L27 8Z" fill="#93C5FD"/>
+          <rect x="20" y="18" width="24" height="7" rx="3.5" fill="#3B82F6"/>
+          <rect x="16" y="25" width="32" height="55" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2.5"/>
+          <path d="M18 36L26 40L34 35L46 39V68A10 10 0 0 1 36 78H28A10 10 0 0 1 18 68Z" fill="#93C5FD"/>
+          <text x="32" y="64" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="900">0°C</text>
+        </svg>
+        <div class="b-label">Freezer Ice</div>
+        <div class="b-val">1,963 ml</div>
+      </div>
+    </div>
+    <div class="shorthand-demo">
+      <span>⚡ Quick Paste:</span>
+      <span class="shorthand-code">621(16)=P 110+30(f)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Made for Peaceful Days &amp; 2:00 AM Feeds</h2>
+    <p>Everything parents need to track intake, pumping output, and stored milk without clutter or subscriptions.</p>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-card mint">
+      <div class="icon-bubble ib-mint">🍼</div>
+      <h3>Animated Goal Bottles</h3>
+      <p>Watch your baby's daily Retained Fed and Total Pumped baby bottles fill up with gentle liquid waves, measurement ticks, and 12-hour AM/PM logs.</p>
+    </div>
+    <div class="bento-card sky">
+      <div class="icon-bubble ib-sky">❄️</div>
+      <h3>Fresh, 4°C Fridge &amp; 0°C Freezer</h3>
+      <p>Split every pump directly into Fresh (4h window), Fridge (4°C cool mist), or Freezer (0°C ice-crystal FIFO bags)—and auto-deduct when feeding from stash.</p>
+    </div>
+    <div class="bento-card lavender">
+      <div class="icon-bubble ib-lavender">📊</div>
+      <h3>Separate Feed &amp; Pump Charts</h3>
+      <p>View crystal-clear daily bar graphs for Feed Intake (ml/day) and Pump Output (ml/day) with exact ml labels, average lines, and Doctor Visit summaries.</p>
+    </div>
+    <div class="bento-card amber">
+      <div class="icon-bubble ib-amber">💬</div>
+      <h3>WhatsApp Shorthand Parser</h3>
+      <p>Paste a full day of quick text notes at once—CradleCup automatically parses feeds, pumps, durations, formula, Vitamin D, and vomit exclusions.</p>
+    </div>
+    <div class="bento-card pink">
+      <div class="icon-bubble ib-pink">📤</div>
+      <h3>One-Tap WhatsApp &amp; PDF Backup</h3>
+      <p>Export clean pediatrician PDF reports or share your full JSON backup file directly to WhatsApp in one tap to keep your history safe.</p>
+    </div>
+    <div class="bento-card mint">
+      <div class="icon-bubble ib-mint">🌙</div>
+      <h3>Bright Day &amp; Gentle Night Mode</h3>
+      <p>Enjoy a cheerful nursery-bright interface during the day and switch to glare-free True Black Night Mode with one tap during late-night feeds.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Parent Questions &amp; Answers</h2>
+    <p>Quick answers about privacy, milk storage tracking, and backups.</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Where is my baby's feeding and pumping data stored?</summary>
+      <p>100% locally on your Android phone inside an offline database. CradleCup never creates cloud accounts, never uploads your logs to any server, and contains zero ads or analytics trackers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does the Fresh, Fridge (4°C), and Freezer (0°C) stash sync work?</summary>
+      <p>When you log a pump, you can split the ml into Fresh, Fridge (4°C), or Freezer (0°C). Later, when you log a feed from Fridge or Freezer, CradleCup automatically subtracts that volume using oldest-first (FIFO) order.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I transfer my logs to a new phone?</summary>
+      <p>Open <strong>Settings → Share Backup to WhatsApp</strong> (or Export JSON) to save your <code>.json</code> backup file, then tap <strong>Import JSON Backup</strong> on your new phone.</p>
+    </details>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">CradleCup Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="delete-data.html">Delete Data</a>
+      <a href="mailto:ukzz4u@gmail.com">Support (ukzz4u@gmail.com)</a>
+      <a href="https://ukzz.in/">Ukzz App Directory</a>
+    </div>
+    <div class="footer-copy">
+      © 2026 <strong>CradleCup</strong> (<code>com.ukzz.cradlecup</code>) by <strong>Ukzz</strong> • 100% Offline Baby Feeding & Milk Stash Tracker
+    </div>
+  </footer>
 </body>
 </html>

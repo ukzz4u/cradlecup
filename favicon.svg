@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="ccGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#14b8a6"/>
-      <stop offset="55%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#ccGrad)"/>
-  <path d="M32 14 C32 14 45 29 45 38 C45 45.2 39.2 51 32 51 C24.8 51 19 45.2 19 38 C19 29 32 14 32 14 Z" fill="#ffffff" fill-opacity="0.92"/>
-  <path d="M22 39 Q27 36 32 39 T42 39 C41.5 44.5 37.2 48.5 32 48.5 C26.8 48.5 22.5 44.5 22 39 Z" fill="#0d9488"/>
+  <rect width="64" height="64" rx="18" fill="url(#g)"/>
+  <path d="M28 14C28 11 36 11 36 14L38 21H26L28 14Z" fill="#FFF"/>
+  <rect x="22" y="21" width="20" height="5" rx="2.5" fill="#FEF3C7"/>
+  <rect x="19" y="26" width="26" height="27" rx="9" fill="#FFF"/>
+  <path d="M21 38Q27 35 32 38T43 38V46A7 7 0 0 1 36 53H28A7 7 0 0 1 21 46Z" fill="#99F6E4"/>
 </svg>
